@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 97%;
+    --foreground: 240 10% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 10%;
+
+    --primary: 336 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 340 80% 95%;
+    --secondary-foreground: 336 100% 40%;
+
+    --muted: 240 5% 92%;
+    --muted-foreground: 240 5% 46%;
+
+    --accent: 336 100% 96%;
+    --accent-foreground: 336 100% 40%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 70% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --info: 210 100% 52%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 240 5% 90%;
+    --input: 240 5% 90%;
+    --ring: 336 100% 50%;
+
+    --radius: 1rem;
+
+    --card-dark: 240 6% 25%;
+    --card-dark-foreground: 0 0% 100%;
+
+    --header-gradient-from: 336 100% 45%;
+    --header-gradient-to: 350 90% 55%;
+
+    --sos-glow: 336 100% 50%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold;
+  }
+}
+
+@layer utilities {
+  .sos-pulse {
+    animation: sosPulse 2s ease-in-out infinite;
+  }
+  .header-gradient {
+    background: linear-gradient(135deg, hsl(var(--header-gradient-from)), hsl(var(--header-gradient-to)));
+  }
+}
+
+@keyframes sosPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 hsl(var(--sos-glow) / 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 20px hsl(var(--sos-glow) / 0);
+  }
+}
